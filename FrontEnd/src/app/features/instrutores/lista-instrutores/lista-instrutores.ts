@@ -74,3 +74,6 @@ function comNumeros(control: AbstractControl): ValidationErrors | null {
   }
   return null;
 }
+
+//Avatar: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv3eOOo7JyHtfGtsHVkwDcJyMdYzAibAXLQRKtMHzd5A&s=10
+//Fisico: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJvu3mDDP6r2Bm4PJl2VMWVpMG3B7VpwjffbczywrBwg&s=10

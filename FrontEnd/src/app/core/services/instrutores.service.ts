@@ -51,7 +51,7 @@ export class InstrutoresService {
             return [];
         }
     }
-    // Salva o carrinho atualizado no navegador.
+    //Salva os instrutores no navegador.
     private salvarInstrutores(itens: ItemInstrutor[]) {
         if (!this.estaNoNavegador()) {
             return;
