@@ -1,0 +1,37 @@
+<section class="section-padrao">
+  <h2>Login</h2>
+  <form [formGroup]="formulario">
+    <mat-form-field>
+      <mat-label>Email</mat-label>
+      <input type="email" matInput formControlName="email" />
+      @if (formulario.get('email')?.dirty && formulario.get('email')?.invalid) {
+        @if (formulario.get('email')?.errors?.['required']) {
+          <mat-error>E-mail obrigatório.</mat-error>
+        }
+        @if (formulario.get('email')?.errors?.['email']) {
+          <mat-error>E-mail inválido.</mat-error>
+        }
+      }
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Senha</mat-label>
+      <input type="password" matInput formControlName="senha" />
+      @if (formulario.get('senha')?.dirty && formulario.get('senha')?.invalid) {
+        @if (formulario.get('senha')?.errors?.['required']) {
+          <mat-error>Senha obrigatório.</mat-error>
+        } @else if (formulario.get('senha')?.errors?.['minlength']) {
+          <mat-error>Mínimo de três caracteres.</mat-error>
+        }
+      }
+    </mat-form-field>
+  </form>
+
+  <button type="button" (click)="entrar()">Fazer Login</button>
+
+  @if (erroLogin()) {
+    <p class="Erro" style="color: Red">
+      Não foi possível realizar o Login, tente novamente mais tarde.
+    </p>
+  }
+</section>

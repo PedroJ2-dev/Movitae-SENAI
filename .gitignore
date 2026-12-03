@@ -1,0 +1,68 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build
+dist/
+**/dist/
+build/
+**/build/
+coverage/
+**/coverage/
+out-tsc/
+tmp/
+temp/
+
+# TypeScript
+*.tsbuildinfo
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# IDEs
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+.history/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tests
+.nyc_output/
+
+# NestJS
+backend/**/dist/
+backend/**/node_modules/
+
+# Frontend (Angular/React/Vite)
+frontend/**/dist/
+frontend/**/build/
+frontend/**/node_modules/
+frontend/.angular/
+
+# Misc
+.sass-cache/
+connect.lock
+libpeerconnection.log
+__screenshots__/
