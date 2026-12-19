@@ -1,15 +1,111 @@
-
-form{
-    display: flex;
-    flex-flow: column wrap;
-    align-items: center;
+:host {
+  --primary-color: #ED903A;
+  --primary-hover: #D97924;
+  --text-color: #303030;
+  --text-secondary: #77716B;
 }
 
-.section-padrao{
-    display: flex;
-    margin: auto;
-    margin-top: 20vh;
-    max-width: 40vh;
-    flex-flow: column wrap;
-    align-items: center;
+.login-container {
+  min-height: calc(100vh - 55px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 20px;
+  box-sizing: border-box;
+  background-color: #F7F5F1;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 32px;
+  border-radius: 12px;
+  background-color: #FFFFFF;
+  border: 1px solid #EEEAE5;
+  box-shadow: 0 5px 18px rgba(50, 40, 30, 0.07);
+  box-sizing: border-box;
+}
+
+.login-header {
+  margin-bottom: 25px;
+
+  h1 {
+    color: var(--text-color);
+    font-size: 27px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    margin: 0 0 7px;
+  }
+
+  p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin: 0;
+  }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  mat-form-field {
+    width: 100%;
+  }
+
+  button {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: var(--primary-hover);
+    }
+  }
+}
+
+.mensagem-erro {
+  color: #B52E2E;
+  background-color: #FDECEC;
+  border: 1px solid #F3C1C1;
+  border-radius: 6px;
+  padding: 11px;
+  font-size: 13px;
+  margin: 0;
+}
+
+.cadastro-link {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin: 22px 0 0;
+
+  a {
+    color: #C66E24;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .login-container {
+    padding: 20px 12px;
+    align-items: flex-start;
+  }
+
+  .login-card {
+    padding: 25px 20px;
+  }
 }

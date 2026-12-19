@@ -1,13 +1,13 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthFacade } from '../../../core/Facade/auth.facade';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 
 @Component({
     selector: 'app-login',
-    imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule],
+    imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, RouterLink],
     templateUrl: './login.html',
     styleUrl: './login.scss',
 })
@@ -32,11 +32,6 @@ export class Login {
         const loginRealizado = this.authFacade.logar(email, senha);
         if (!loginRealizado) {
             this.erroLogin.set(true);
-            return;
-        }
-
-        if (this.authFacade.ehAdmin()) {
-            this.router.navigateByUrl('/admin');
             return;
         }
 

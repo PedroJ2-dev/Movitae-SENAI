@@ -1,0 +1,177 @@
+
+:host {
+  --primary-color: #ED903A;
+  --primary-hover: #D97924;
+  --text-color: #333333;
+  --text-secondary: #777777;
+  --border-color: #E5E5E5;
+  --border-shadow: 0px 4px 15px rgba(0, 0, 0, 0.10);
+}
+
+.cadastro-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  background: linear-gradient(
+    135deg,
+    #FFF9F3,
+    #FFFFFF,
+    #FFF3E8
+  );
+}
+
+.cadastro-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 480px;
+  padding: 35px;
+  border-radius: 18px;
+  background-color: #FFFFFF;
+  box-shadow: var(--border-shadow);
+  box-sizing: border-box;
+
+  h1 {
+    color: var(--primary-color);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    text-align: left;
+  }
+
+  > p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    text-align: left;
+    margin: 0 0 28px;
+  }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  mat-form-field {
+    width: 100%;
+  }
+
+  button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 9px;
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(237, 144, 58, 0.25);
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+}
+
+
+.mensagem-autorizado,
+.mensagem-nao-autorizado,
+.mensagem-cliente,
+.mensagem-erro,
+.mensagem-sucesso {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.mensagem-autorizado {
+  color: #237A45;
+  background-color: #EAF7EE;
+  border: 1px solid #B8E4C5;
+}
+
+.mensagem-nao-autorizado {
+  color: #B52E2E;
+  background-color: #FDECEC;
+  border: 1px solid #F3C1C1;
+}
+
+.mensagem-cliente {
+  color: #8A5A16;
+  background-color: #FFF5E5;
+  border: 1px solid #F4D9AD;
+}
+
+.mensagem-erro {
+  color: #B52E2E;
+  background-color: #FDECEC;
+  border: 1px solid #F3C1C1;
+}
+
+.mensagem-sucesso {
+  color: #237A45;
+  background-color: #EAF7EE;
+  border: 1px solid #B8E4C5;
+}
+
+.login-link {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin: 20px 0 0;
+
+  a {
+    display: inline-block;
+    position: relative;
+    z-index: 3;
+    pointer-events: auto;
+    cursor: pointer;
+    margin-top: 6px;
+
+    color: #C66E24;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+
+    &:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+  }
+}
+
+
+@media (max-width: 600px) {
+  .cadastro-container {
+    padding: 20px 12px;
+    align-items: flex-start;
+  }
+
+  .cadastro-card {
+    padding: 25px 20px;
+
+    h1 {
+      font-size: 26px;
+    }
+  }
+}

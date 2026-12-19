@@ -1,0 +1,118 @@
+<section class="cadastro-container">
+  <article class="cadastro-card">
+    <h1>Vamos começar?</h1>
+    <p>Crie sua conta e dê o primeiro passo com a Movitae.</p>
+
+    <form [formGroup]="formulario" (ngSubmit)="cadastrar()">
+      <!-- Nome -->
+      <mat-form-field appearance="outline">
+        <mat-label>Nome completo</mat-label>
+        <input matInput formControlName="nome" />
+
+        @if (formulario.controls.nome.hasError('required') && formulario.controls.nome.touched) {
+          <mat-error>Informe seu nome.</mat-error>
+        }
+
+        @if (formulario.controls.nome.hasError('minlength') && formulario.controls.nome.touched) {
+          <mat-error>O nome deve ter pelo menos 3 caracteres.</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- E-mail -->
+      <mat-form-field appearance="outline">
+        <mat-label>E-mail</mat-label>
+        <input matInput type="email" formControlName="email" />
+
+        @if (formulario.controls.email.hasError('required') && formulario.controls.email.touched) {
+          <mat-error>Informe seu e-mail.</mat-error>
+        }
+
+        @if (formulario.controls.email.hasError('email') && formulario.controls.email.touched) {
+          <mat-error>Informe um e-mail válido.</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Senha -->
+      <mat-form-field appearance="outline">
+        <mat-label>Senha</mat-label>
+        <input matInput type="password" formControlName="senha" />
+
+        @if (formulario.controls.senha.hasError('required') && formulario.controls.senha.touched) {
+          <mat-error>Informe uma senha.</mat-error>
+        }
+
+        @if (formulario.controls.senha.hasError('minlength') && formulario.controls.senha.touched) {
+          <mat-error>A senha deve ter pelo menos 6 caracteres.</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Confirmar senha -->
+      <mat-form-field appearance="outline">
+        <mat-label>Confirmar senha</mat-label>
+        <input matInput type="password" formControlName="confirmarSenha" />
+
+        @if (
+          formulario.controls.confirmarSenha.hasError('required') &&
+          formulario.controls.confirmarSenha.touched
+        ) {
+          <mat-error>Confirme sua senha.</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Perfil -->
+      <mat-form-field appearance="outline">
+        <mat-label>Tipo de perfil</mat-label>
+
+        <mat-select formControlName="perfil">
+          <mat-option value="cliente">Cliente</mat-option>
+          <mat-option value="funcionario">Funcionário</mat-option>
+          <mat-option value="gestor">Gestor</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Código de autorização -->
+      @if (precisaCodigo) {
+        <mat-form-field appearance="outline">
+          <mat-label>Código de autorização</mat-label>
+
+          <input matInput type="text" formControlName="codigo" />
+        </mat-form-field>
+
+        @if (codigoAutorizado === true) {
+          <div class="mensagem-autorizado">
+            <span>✓</span>
+            Perfil autorizado! Você pode continuar.
+          </div>
+        }
+
+        @if (codigoAutorizado === false) {
+          <div class="mensagem-nao-autorizado">
+            <span>✕</span>
+            Perfil não autorizado. Verifique o código.
+          </div>
+        }
+      } @else {
+        <div class="mensagem-cliente">ℹ O perfil de cliente não exige código de autorização.</div>
+      }
+
+      <!-- Erro de cadastro -->
+      @if (erroCadastro()) {
+        <div class="mensagem-erro">
+          {{ erroCadastro() }}
+        </div>
+      }
+
+      <!-- Sucesso -->
+      @if (sucessoCadastro()) {
+        <div class="mensagem-sucesso">Cadastro realizado com sucesso! Redirecionando...</div>
+      }
+
+      <button type="submit" [disabled]="sucessoCadastro()">Cadastrar</button>
+    </form>
+
+    <p class="login-link">
+      Já possui uma conta?
+      <a routerLink="/login">Entrar</a>
+    </p>
+  </article>
+</section>
