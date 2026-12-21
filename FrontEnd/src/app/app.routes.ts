@@ -15,8 +15,8 @@ export const routes: Routes = [
         loadComponent: () => import('./features/login/login/login').then((m) => m.Login)
     },
     {
-        path: 'instrutores',
-        loadComponent: () => import('./features/instrutores/lista-instrutores/lista-instrutores').then((m) => m.ListaInstrutores)
+        path: 'cadastro',
+        loadComponent: () => import('./features/cadastro/cadastro/cadastro').then((m) => m.Cadastro)
     },
     {
         path: 'academias',

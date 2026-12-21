@@ -1,37 +1,64 @@
-<section class="section-padrao">
-  <h2>Login</h2>
-  <form [formGroup]="formulario">
-    <mat-form-field>
-      <mat-label>Email</mat-label>
-      <input type="email" matInput formControlName="email" />
-      @if (formulario.get('email')?.dirty && formulario.get('email')?.invalid) {
-        @if (formulario.get('email')?.errors?.['required']) {
-          <mat-error>E-mail obrigatório.</mat-error>
+<section class="login-container">
+  <div class="login-card">
+
+    <div class="login-header">
+      <h1>Bem-vindo de volta!</h1>
+      <p>Entre na sua conta para continuar.</p>
+    </div>
+
+    <form [formGroup]="formulario" (ngSubmit)="entrar()">
+
+      <mat-form-field appearance="outline">
+        <mat-label>E-mail</mat-label>
+        <input
+          type="email"
+          matInput
+          formControlName="email"
+          placeholder="seuemail@exemplo.com"
+        />
+
+        @if (formulario.get('email')?.touched && formulario.get('email')?.invalid) {
+          @if (formulario.get('email')?.errors?.['required']) {
+            <mat-error>Informe seu e-mail.</mat-error>
+          }
+          @if (formulario.get('email')?.errors?.['email']) {
+            <mat-error>Informe um e-mail válido.</mat-error>
+          }
         }
-        @if (formulario.get('email')?.errors?.['email']) {
-          <mat-error>E-mail inválido.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Senha</mat-label>
+        <input
+          type="password"
+          matInput
+          formControlName="senha"
+          placeholder="Digite sua senha"
+        />
+
+        @if (formulario.get('senha')?.touched && formulario.get('senha')?.invalid) {
+          @if (formulario.get('senha')?.errors?.['required']) {
+            <mat-error>Informe sua senha.</mat-error>
+          } @else if (formulario.get('senha')?.errors?.['minlength']) {
+            <mat-error>A senha deve ter pelo menos 3 caracteres.</mat-error>
+          }
         }
+      </mat-form-field>
+
+      @if (erroLogin()) {
+        <p class="mensagem-erro">
+          E-mail ou senha incorretos. Verifique seus dados e tente novamente.
+        </p>
       }
-    </mat-form-field>
 
-    <mat-form-field>
-      <mat-label>Senha</mat-label>
-      <input type="password" matInput formControlName="senha" />
-      @if (formulario.get('senha')?.dirty && formulario.get('senha')?.invalid) {
-        @if (formulario.get('senha')?.errors?.['required']) {
-          <mat-error>Senha obrigatório.</mat-error>
-        } @else if (formulario.get('senha')?.errors?.['minlength']) {
-          <mat-error>Mínimo de três caracteres.</mat-error>
-        }
-      }
-    </mat-form-field>
-  </form>
+      <button type="submit">Entrar</button>
 
-  <button type="button" (click)="entrar()">Fazer Login</button>
+    </form>
 
-  @if (erroLogin()) {
-    <p class="Erro" style="color: Red">
-      Não foi possível realizar o Login, tente novamente mais tarde.
+    <p class="cadastro-link">
+      Ainda não possui uma conta?
+      <a routerLink="/cadastro">Criar conta</a>
     </p>
-  }
+
+  </div>
 </section>

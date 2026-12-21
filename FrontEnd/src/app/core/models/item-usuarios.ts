@@ -1,6 +1,10 @@
-export type PerfilUsuario = 'usuario' | 'admin';
+
+export type PerfilUsuario = 'cliente' | 'funcionario' | 'gestor';
+
 export type Usuario = {
-    email: string,
-    perfil: PerfilUsuario,
-    assinante: boolean
+    nome: string;
+    email: string;
+    senha: string;
+    perfil: PerfilUsuario;
+    assinante: boolean;
 };
